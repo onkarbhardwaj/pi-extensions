@@ -42,6 +42,9 @@ and exactly: `PROJ-12` must not select `PROJ-123`. Keys use letters, digits, or
 underscores, starting with a letter, without the hyphen. The field may be omitted
 and defaults to an empty list.
 
+A full branch name always selects that branch, even when its ticket ID also matches
+branches in other worktrees.
+
 Ask Pi: “Read diff-review's README and config example. Ask me which local repositories,
 base refs, and optional ticket prefixes to use, then help create my configuration.”
 

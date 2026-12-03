@@ -56,6 +56,16 @@ test('multiple matching worktrees produce an explicit ambiguity error', async t 
   await assert.rejects(resolveTarget(f.config, 'PROJ-12'), /Multiple worktrees/);
 });
 
+test('an exact branch name selects that worktree even when its ticket matches others', async t => {
+  const f = await fixture(t), other = f.path + '-other';
+  t.after(() => rm(other, { recursive: true, force: true }));
+  f.git('worktree', 'add', '-b', 'work/PROJ-12-other', other, 'main');
+  const target = await resolveTarget(f.config, 'work/PROJ-12-other');
+  assert.equal(target.branch, 'work/PROJ-12-other');
+  assert.equal(target.path, await realpath(other));
+  await assert.rejects(resolveTarget(f.config, 'PROJ-12'), /Multiple worktrees/);
+});
+
 test('snapshot includes committed, staged, unstaged and untracked changes without modifying them', async t => {
   const f = await fixture(t);
   await writeFile(join(f.path, 'notes.txt'), 'committed\n');
