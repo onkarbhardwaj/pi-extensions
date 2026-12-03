@@ -77,6 +77,9 @@ export async function resolveTarget(config, pattern) {
     }
   }
   if (!matches.length) throw new Error(`No checked-out branch matches "${pattern}".`);
+  // A full branch name means that branch, even when its ticket ID also matches other branches.
+  const exact = matches.filter(match => match.branch === pattern);
+  if (exact.length === 1) return exact[0];
   if (matches.length !== 1) throw new Error(`Multiple worktrees match "${pattern}":\n${matches.map(m => `${m.branch} — ${m.path}`).join('\n')}`);
   return matches[0];
 }
